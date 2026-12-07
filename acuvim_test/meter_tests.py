@@ -340,7 +340,7 @@ ABB_OLD_MODELS = {'CS06', 'CS26', 'CS46', 'CG06', 'CG26', 'CG46'}  # Acuvim IIX 
 # 'B_NEW' ABB M4M40 (float64), 'B_OLD' ABB Acuvim IIX (float32), or None if unknown.
 def meterModelScan(acuClass) -> str:
     MeterFamily = defaultdict(list)
-    MeterFamily['A'] = ['CU0', 'CP0', 'CP2', 'CP4', 'CU2', 'CV0', 'CM0']  # Accuenergy model
+    MeterFamily['A'] = ['CU0', 'CP0', 'CP2', 'CP4', 'CU2', 'CV0', 'CM0', 'CR0']  # Accuenergy model (CR0 = CR04, tested like CP24)
     MeterFamily['E'] = ['CRD', 'CPG', 'CXD', 'CPD', 'CUG', 'CUD', 'CPE', 'CPH', 'EPH']  # Eaton model (EPH = PXE / EPH4)
     MeterFamily['D'] = ['CPB', 'CUB'] # DEIF model
     client = make_serial_client(acuClass.COM, acuClass.BR)
